@@ -1,0 +1,31 @@
+﻿@model IEnumerable<ContractMonthlyClaimsSystem.Models.MonthlyClaim>
+
+<h2>Pending Claims</h2>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Lecturer</th>
+        <th>Hours</th>
+        <th>Rate</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.Lecturer?.FullName</td>
+            <td>@c.HoursWorked</td>
+            <td>@c.HourlyRate</td>
+            <td>@c.TotalAmount</td>
+            <td>@c.Status</td>
+            <td>
+                <form asp-action="ChangeStatus" method="post">
+                    <input type="hidden" name="id" value="@c.MonthlyClaimId" />
+                    <button name="status" value="Approved">Approve</button>
+                    <button name="status" value="Rejected">Reject</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
